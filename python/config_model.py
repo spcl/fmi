@@ -48,10 +48,22 @@ class S3ConfigModel(BackendBase):
     )
 
 
+class MinioConfigModel(S3ConfigModel):
+    host: IPvAnyAddress = Field(
+        "127.0.0.1",
+        description="The host to connect to given as an ipv4"
+    )
+    port: int = Field(
+        9000,
+        gt=0,
+        description="Port to use for connection"
+    )
+
 class BackendConfig(BaseModel):
     S3: S3ConfigModel
     Redis: RedisConfigModel
     Direct: DirectConfigModel
+    Minio: MinioConfigModel
 
 
 class FaaSModel(BaseModel):
@@ -152,6 +164,7 @@ class ModelConfig(BaseModel):
     S3: S3Model
     Redis: RedisModel
     Direct: DirectModel
+    Minio: S3Model
 
 
 class FMIConfig(BaseModel):
