@@ -1,5 +1,5 @@
 #include <aws/core/auth/AWSCredentialsProvider.h>
-#include "../../include/comm/S3.h"
+#include "../../include/comm/Minio.h"
 #include <boost/log/trivial.hpp>
 #include <aws/s3/model/PutObjectRequest.h>
 #include <aws/s3/model/GetObjectRequest.h>
@@ -8,7 +8,7 @@
 #include <cmath>
 
 // INFO Not sure if I needed to change that.
-char TAG[] = "MinioClient";
+char MinioTAG[] = "MinioClient";
 
 FMI::Comm::Minio::Minio(std::map<std::string, std::string> params, std::map<std::string, std::string> model_params) : ClientServer(params) {
     if (instances == 0) {
