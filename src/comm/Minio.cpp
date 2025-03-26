@@ -25,7 +25,8 @@ FMI::Comm::Minio::Minio(std::map<std::string, std::string> params, std::map<std:
     config.endpointOverride = hostname + ":" + std::to_string(port);  // Set MinIO endpoint
     config.verifySSL = false;  // MinIO does not use SSL by default
     config.region = params["s3_region"];
-    config.useVirtualAddressing = false;  // MinIO does not support virtual-hosted-style URLs
+	// According to ChatGPT this is no longer needed and was necessary in v1.8
+    // config.useVirtualAddressing = false;  // MinIO does not support virtual-hosted-style URLs
 
 
     bandwidth = std::stod(model_params["bandwidth"]);
