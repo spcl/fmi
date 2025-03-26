@@ -35,8 +35,8 @@ FMI::Comm::Minio::Minio(std::map<std::string, std::string> params, std::map<std:
     download_price = std::stod(model_params["download_price"]);
     upload_price = std::stod(model_params["upload_price"]);
 
-    auto credentialsProvider = Aws::MakeShared<Aws::Auth::EnvironmentAWSCredentialsProvider>(TAG);
-    client = Aws::MakeUnique<Aws::S3::S3Client>(TAG, credentialsProvider, config);
+    auto credentialsProvider = Aws::MakeShared<Aws::Auth::EnvironmentAWSCredentialsProvider>(MinioTAG);
+    client = Aws::MakeUnique<Aws::S3::S3Client>(MinioTAG, credentialsProvider, config);
 }
 
 FMI::Comm::Minio::~Minio() {
@@ -63,7 +63,7 @@ void FMI::Comm::Minio::upload_object(channel_data buf, std::string name) {
     Aws::S3::Model::PutObjectRequest request;
     request.WithBucket(bucket_name).WithKey(name);
 
-    const std::shared_ptr<Aws::IOStream> data = Aws::MakeShared<boost::interprocess::bufferstream>(TAG, buf.buf, buf.len);
+    const std::shared_ptr<Aws::IOStream> data = Aws::MakeShared<boost::interprocess::bufferstream>(MinioTAG, buf.buf, buf.len);
 
     request.SetBody(data);
     auto outcome = client->PutObject(request);
