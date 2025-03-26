@@ -1,5 +1,5 @@
-#ifndef FMI_S3_H
-#define FMI_S3_H
+#ifndef FMI_MINIO_H
+#define FMI_MINIO_H
 
 #include "ClientServer.h"
 #include <map>
@@ -46,4 +46,4 @@ namespace FMI::Comm {
 }
 
 
-#endif //FMI_S3_H
+#endif //FMI_MINIO_H
