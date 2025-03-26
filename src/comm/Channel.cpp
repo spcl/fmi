@@ -1,5 +1,6 @@
 #include "../../include/comm/Channel.h"
 #include "../../include/comm/S3.h"
+#include "../../include/comm/Minio.h"
 #include "../../include/comm/Redis.h"
 #include "../../include/comm/Direct.h"
 
@@ -7,6 +8,8 @@ std::shared_ptr<FMI::Comm::Channel> FMI::Comm::Channel::get_channel(std::string 
                                                                     std::map<std::string, std::string> model_params) {
     if (name == "S3") {
         return std::make_shared<S3>(params, model_params);
+    } else if (name == "Minio") {
+        return std::make_shared<Minio>(params, model_params);
     } else if (name == "Redis") {
         return std::make_shared<Redis>(params, model_params);
     } else if (name == "Direct") {
