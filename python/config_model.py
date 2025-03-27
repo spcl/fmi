@@ -169,4 +169,4 @@ class ModelConfig(BaseModel):
 
 class FMIConfig(BaseModel):
     backends: BackendConfig
-    models: ModelConfig
+    model: ModelConfig
